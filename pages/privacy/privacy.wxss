@@ -1,0 +1,42 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 24rpx;
+  box-sizing: border-box;
+  padding-bottom: calc(36rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.meta {
+  margin-top: 12rpx;
+  color: #8c8c8c;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.section {
+  margin-top: 24rpx;
+  color: #1f1f1f;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.p {
+  margin-top: 10rpx;
+  color: #434343;
+  font-size: 26rpx;
+  line-height: 1.8;
+}
+

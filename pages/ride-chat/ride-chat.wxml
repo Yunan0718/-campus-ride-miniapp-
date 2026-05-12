@@ -1,0 +1,29 @@
+<view class="page" wx:if="{{rideId}}">
+  <view class="status status--loading" wx:if="{{loading}}">加载中…</view>
+  <view class="status status--error" wx:if="{{errorText}}">{{errorText}}</view>
+  <scroll-view class="scroll" scroll-y scroll-into-view="{{scrollInto}}">
+    <view class="msg-row {{item.mine?'msg-row--mine':''}}" wx:for="{{messages || []}}" wx:key="id" id="m-{{item.id}}">
+      <view class="bubble">
+        <text class="msg-text">{{item.text}}</text>
+      </view>
+      <text class="msg-time">
+        {{item.timeText}}
+        <text wx:if="{{item.sending}}" class="msg-state"> 发送中…</text>
+        <text wx:if="{{item.failed}}" class="msg-state msg-state--fail msg-state--retry" data-id="{{item.id}}" bindtap="onRetryFailed"> 发送失败，点此重发</text>
+      </text>
+    </view>
+    <view class="empty" wx:if="{{!messages || !messages.length}}">暂无留言</view>
+  </scroll-view>
+  <view class="composer">
+    <input
+      class="input"
+      value="{{input}}"
+      maxlength="500"
+      placeholder="说点什么…"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+    />
+    <button class="send" size="mini" bindtap="onSend" loading="{{isSending}}" disabled="{{isSending}}">发送</button>
+  </view>
+</view>

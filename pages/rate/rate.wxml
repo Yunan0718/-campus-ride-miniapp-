@@ -1,0 +1,11 @@
+<view class="page" wx:if="{{rideId}}">
+  <view class="card">
+    <view class="label">星级</view>
+    <slider class="slider" min="1" max="5" step="1" show-value value="{{stars}}" bindchange="onStarsChange" />
+  </view>
+  <view class="card">
+    <view class="label">评语（选填）</view>
+    <textarea class="area" value="{{comment}}" maxlength="300" bindinput="onComment" placeholder="简述同行体验" />
+  </view>
+  <button class="submit ui-pill-cta" bindtap="onSubmit">提交评价</button>
+</view>

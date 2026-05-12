@@ -1,0 +1,59 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.card--dimmed {
+  opacity: 0.55;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  color: #2979ff;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  color: #8c8c8c;
+  padding: 4rpx 12rpx;
+  background: #f0f0f0;
+  border-radius: 8rpx;
+}
+
+.route {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.sub {
+  font-size: 24rpx;
+  color: #8c8c8c;
+  margin-top: 8rpx;
+}
+
+.empty {
+  text-align: center;
+  color: #8c8c8c;
+  padding: 80rpx 24rpx;
+}
+
+.tap-opacity:active {
+  opacity: 0.85;
+}

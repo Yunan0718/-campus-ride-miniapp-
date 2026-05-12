@@ -1,0 +1,16 @@
+<view class="ride-card tap-scale {{item.dimmed?'ride-card--dimmed':''}}" bindtap="onTap">
+  <view class="ride-card__top">
+    <view class="ride-card__tag ride-card__tag--{{item.roleKind}}">[{{item.roleText}}]</view>
+    <view wx:if="{{item.statusTag}}" class="ride-card__pill">{{item.statusTag}}</view>
+  </view>
+  <view class="ride-card__route">{{item.routeLine}}</view>
+  <view class="ride-card__no" wx:if="{{item.rideNo}}">编号：{{item.rideNo}}</view>
+  <view class="ride-card__pickup" wx:if="{{item.pickupLine}}">{{item.pickupLine}}</view>
+  <view class="ride-card__pickup" wx:if="{{item.roleExtraLine}}">{{item.roleExtraLine}}</view>
+  <view class="ride-card__time">{{item.departAt}}</view>
+  <view class="ride-card__distance" wx:if="{{item.distanceLine}}">{{item.distanceLine}}</view>
+  <view class="ride-card__row">
+    <view class="ride-card__badge">{{item.seatsMeta}} · {{item.seatsValue}}</view>
+  </view>
+  <view class="ride-card__remark">备注：{{item.noteLine}}</view>
+</view>

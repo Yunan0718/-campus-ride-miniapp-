@@ -1,0 +1,334 @@
+/**
+ * 校园顺风车 · 全局设计令牌与公共样式（2026 简约高级）
+ * 说明：小程序 WXSS 支持 CSS 变量（基础库 2.9.0+），变量挂在 page 上供各页继承。
+ */
+
+page {
+  /* —— 主色与渐变 —— */
+  --color-primary-start: #5b8def;
+  --color-primary-end: #6c63ff;
+  --color-primary: #5b8def;
+  --gradient-primary: linear-gradient(135deg, #5b8def 0%, #6c63ff 100%);
+
+  /* —— 语义色 —— */
+  --color-success: #52c41a;
+  --color-warning: #fa8c16;
+  --color-error: #f5222d;
+
+  /* —— 中性色 —— */
+  --text-primary: #1f1f1f;
+  --text-secondary: #8c8c8c;
+  --text-tertiary: #bfbfbf;
+  --border-color: #f0f0f0;
+  --bg-page: #f5f7fa;
+  --bg-page-end: #e8eef7;
+  --bg-card: #ffffff;
+  --bg-card-glass: rgba(255, 255, 255, 0.95);
+  --bg-input: #f5f7fa;
+
+  /* —— 圆角 —— */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-pill: 40rpx;
+  --radius-fab: 56rpx;
+
+  /* —— 间距（模块级 24–32rpx） —— */
+  --space-xs: 12rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+  --space-xl: 40rpx;
+
+  /* —— 阴影 —— */
+  --shadow-card: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8rpx 28rpx rgba(0, 0, 0, 0.08);
+  --shadow-btn-primary: 0 8rpx 24rpx rgba(91, 141, 239, 0.3);
+  --shadow-fab: 0 12rpx 32rpx rgba(91, 141, 239, 0.4);
+
+  /* —— 字体层级 —— */
+  --fs-display: 36rpx;
+  --fs-title: 32rpx;
+  --fs-body: 28rpx;
+  --fs-caption: 24rpx;
+  --fs-mini: 22rpx;
+
+  --fw-semibold: 600;
+  --fw-medium: 500;
+  --fw-regular: 400;
+
+  /* —— 页面默认 —— */
+  background: linear-gradient(135deg, var(--bg-page) 0%, var(--bg-page-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue",
+    "Microsoft YaHei", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* —— 公共：主按钮 —— */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: var(--fw-medium);
+  box-shadow: var(--shadow-btn-primary);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary--tap {
+  opacity: 0.7;
+}
+
+/* —— 公共：次要按钮 —— */
+.btn-secondary {
+  background: #ffffff;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-md);
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: var(--fw-medium);
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+/* —— 公共：卡片容器 —— */
+.ui-card {
+  background: var(--bg-card-glass);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-card);
+  border: 1rpx solid rgba(255, 255, 255, 0.8);
+}
+
+/* —— 公共：大标题 / 页面标题 —— */
+.ui-display {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-semibold);
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.ui-page-title {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.ui-caption {
+  font-size: var(--fs-caption);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.ui-mini {
+  font-size: var(--fs-mini);
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+/* ========== 首页同款 · 胶囊组件（全站复用，与 index 视觉一致） ========== */
+
+/* 顶部分段 Tab（离校/返校、会话/通知等） */
+.ui-pill-tabs {
+  display: flex;
+  height: 80rpx;
+  padding: 0 6rpx;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius-pill, 40rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-card);
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.ui-pill-tabs__item {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  font-size: var(--fs-body, 28rpx);
+  font-weight: 500;
+  color: var(--text-primary, #1f1f1f);
+  border-radius: var(--radius-pill, 40rpx);
+  margin: 0 4rpx;
+}
+
+.ui-pill-tabs__item--active {
+  color: #ffffff;
+  background: var(--gradient-primary);
+  box-shadow: 0 6rpx 20rpx rgba(91, 141, 239, 0.35);
+}
+
+/* 双列筛选 chip（出发时间 / 距离、地图分段等） */
+.ui-pill {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  padding: 14rpx 12rpx;
+  border-radius: var(--radius-pill, 40rpx);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-primary, #1f1f1f);
+  border: 1rpx solid rgba(91, 141, 239, 0.2);
+  box-sizing: border-box;
+  font-weight: 500;
+}
+
+.ui-pill--active {
+  color: #ffffff;
+  background: var(--gradient-primary);
+  border-color: transparent;
+  box-shadow: 0 4rpx 14rpx rgba(91, 141, 239, 0.25);
+}
+
+.ui-pill--inline {
+  flex: none;
+}
+
+.ui-pill--compact {
+  padding: 12rpx 22rpx;
+  font-size: 24rpx;
+}
+
+/* 横向滚动内标签（常用路线等） */
+.ui-pill--scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 8rpx 8rpx 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--text-primary, #1f1f1f);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1rpx solid rgba(91, 141, 239, 0.2);
+  border-radius: var(--radius-pill, 40rpx);
+}
+
+/* 表单项选择器展示条 */
+.ui-pill-field {
+  width: 100%;
+  min-height: 80rpx;
+  padding: 16rpx 24rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  color: var(--text-primary, #1f1f1f);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-pill, 40rpx);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1rpx solid rgba(91, 141, 239, 0.2);
+}
+
+/* 地图圆形按钮 */
+.ui-pill-map {
+  flex-shrink: 0;
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 34rpx;
+  background: rgba(41, 121, 255, 0.08);
+  border: 1rpx solid rgba(41, 121, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 筛选条右侧「筛选」小胶囊 */
+.ui-pill-filter {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+  padding: 12rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(108, 99, 255, 0.1);
+  border: 1rpx solid rgba(108, 99, 255, 0.2);
+}
+
+/* 主 CTA：大渐变胶囊（发布、提交、保存等） */
+.ui-pill-cta {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 88rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  padding: 0 32rpx;
+  border-radius: 999rpx;
+  background: var(--gradient-primary);
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: var(--shadow-btn-primary);
+  border: none;
+}
+
+.ui-pill-cta::after {
+  border: none;
+}
+
+.ui-pill-cta--disabled {
+  opacity: 0.45;
+  background: #b0b7d6 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* 次要描边胶囊（移除照片等） */
+.ui-pill-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-primary, #1f1f1f);
+  border: 1rpx solid rgba(91, 141, 239, 0.2);
+}
+
+.ui-pill-soft--danger {
+  color: #cf1322;
+  border-color: rgba(245, 34, 46, 0.35);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* 小号渐变按钮（上传车辆照片等） */
+.ui-pill-primary-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: var(--gradient-primary);
+  box-shadow: 0 4rpx 14rpx rgba(91, 141, 239, 0.25);
+}
+
+/* —— 点击反馈：透明度 —— */
+.tap-opacity:active {
+  opacity: 0.7;
+}
+
+/* —— 卡片按压微缩放（列表项） —— */
+.tap-scale:active {
+  transform: scale(0.98);
+}

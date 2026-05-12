@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="sheet-mask"></view>
+  <view class="sheet">
+    <view class="sheet-grab"></view>
+    <view class="sheet-header">
+      <view class="title-wrap">
+        <view class="title">微信登录</view>
+        <view class="desc">登录后可查看详情、进入消息和我的页面。</view>
+      </view>
+      <text class="close" bindtap="onClose">取消</text>
+    </view>
+    <view class="reason" wx:if="{{reason}}">
+      <text class="reason-label">触发原因</text>
+      <text class="reason-text">{{reason}}</text>
+    </view>
+    <view class="agreement-row" bindtap="onToggleAgree">
+      <view class="check {{agreed ? 'check--on' : ''}}">{{agreed ? "✓" : ""}}</view>
+      <text class="agreement-text">我已阅读并同意</text>
+      <text class="agreement-link" catchtap="onOpenAgreement">《校园顺风车用户协议》</text>
+      <text class="agreement-sep">和</text>
+      <text class="agreement-link" catchtap="onOpenPrivacy">《校园顺风车隐私政策》</text>
+    </view>
+    <button class="btn btn-main {{(!agreed || loading) ? 'btn--disabled' : ''}}" bindtap="onDoLogin">
+      <view class="btn-main__content">
+        <view wx:if="{{loading}}" class="btn-spinner" aria-label="登录中"></view>
+        <text>微信授权登录</text>
+      </view>
+    </button>
+    <button class="btn btn-ghost" bindtap="onClose">暂不登录</button>
+  </view>
+</view>

@@ -1,0 +1,195 @@
+<view class="page">
+  <view class="card">
+    <view class="section-title">身份</view>
+    <view class="ui-pill-tabs publish-role-tabs">
+      <view
+        wx:for="{{roleOptions || []}}"
+        wx:key="value"
+        class="ui-pill-tabs__item tap-opacity {{role===item.value?'ui-pill-tabs__item--active':''}}"
+        data-value="{{item.value}}"
+        bindtap="onRoleTabTap"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">行程信息</view>
+
+    <view class="recent-routes" wx:if="{{recentRouteItems && recentRouteItems.length}}">
+      <view class="recent-routes__label">常用路线</view>
+      <scroll-view class="recent-routes__scroll" scroll-x>
+        <view class="recent-routes__inner">
+          <view class="recent-chip ui-pill--scroll" wx:for="{{recentRouteItems || []}}" wx:key="routeKey">
+            <text class="recent-chip__text" data-index="{{index}}" bindtap="onPickRecent">{{item.label}}</text>
+            <text class="recent-chip__del" data-index="{{index}}" catchtap="onDeleteRecent">×</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="field-block">
+      <text class="field-label">日期<text class="field-req">*</text></text>
+      <picker class="field-picker" mode="date" value="{{date}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onDateChange">
+        <view class="ui-pill-field tap-opacity">{{date || '请选择日期'}}</view>
+      </picker>
+    </view>
+    <view class="field-block">
+      <text class="field-label">高速费<text class="field-opt">（如有）</text></text>
+      <view class="ui-pill-tabs publish-fee-tabs">
+        <view
+          wx:for="{{highwayFeeOptions || []}}"
+          wx:key="*this"
+          class="ui-pill-tabs__item tap-opacity {{highwayFeeIndex===index?'ui-pill-tabs__item--active':''}}"
+          data-index="{{index}}"
+          bindtap="onHighwayFeeTabTap"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+    <view class="field-block">
+      <text class="field-label">时间<text class="field-req">*</text></text>
+      <picker
+        class="field-picker"
+        mode="multiSelector"
+        range="{{timeMultiRange}}"
+        value="{{timeMultiIndex}}"
+        bindchange="onTimeMultiChange"
+      >
+        <view class="ui-pill-field tap-opacity">{{time || '请选择时间'}}</view>
+      </picker>
+    </view>
+    <view class="time-hint">出发时间须晚于当前至少 30 分钟（预留准备时间）</view>
+
+    <view class="field-block">
+      <text class="field-label">出发地<text class="field-req">*</text></text>
+      <view class="field-row">
+        <input
+          class="field-input field-input--row"
+          placeholder="请输入出发地"
+          value="{{fromText}}"
+          maxlength="60"
+          bindinput="onFromTextInput"
+        />
+        <view class="field-actions">
+          <view class="field-action field-action--icon ui-pill-map" bindtap="onPickFromMap">
+            <image class="field-action__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+          </view>
+        </view>
+      </view>
+      <view class="field-mapline" wx:if="{{fromLat!=null && fromLng!=null}}">
+        <text class="field-mapline__text">已选地图点位</text>
+        <text class="field-mapline__btn" data-target="from" bindtap="previewPoint">查看</text>
+        <text class="field-mapline__btn field-mapline__btn--danger" data-target="from" bindtap="clearPoint">清除</text>
+      </view>
+    </view>
+
+    <view class="field-block">
+      <text class="field-label">上车点<text class="field-opt">（选填）</text></text>
+      <view class="field-row">
+        <input
+          class="field-input field-input--row"
+          placeholder="请输入上车点（选填，可不填）"
+          value="{{pickupPoint}}"
+          maxlength="60"
+          bindinput="onPickupInput"
+        />
+        <view class="field-actions">
+          <view class="field-action field-action--icon ui-pill-map" bindtap="onPickPickupMap">
+            <image class="field-action__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+          </view>
+        </view>
+      </view>
+      <view class="field-mapline" wx:if="{{pickupLat!=null && pickupLng!=null}}">
+        <text class="field-mapline__text">已选地图点位</text>
+        <text class="field-mapline__btn" data-target="pickup" bindtap="previewPoint">查看</text>
+        <text class="field-mapline__btn field-mapline__btn--danger" data-target="pickup" bindtap="clearPoint">清除</text>
+      </view>
+    </view>
+
+    <view class="field-block">
+      <text class="field-label">目的地<text class="field-req">*</text></text>
+      <view class="field-row">
+        <input
+          class="field-input field-input--row"
+          placeholder="请输入目的地"
+          value="{{toText}}"
+          maxlength="60"
+          bindinput="onToTextInput"
+        />
+        <view class="field-actions">
+          <view class="field-action field-action--icon ui-pill-map" bindtap="onPickToMap">
+            <image class="field-action__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+          </view>
+        </view>
+      </view>
+      <view class="field-mapline" wx:if="{{toLat!=null && toLng!=null}}">
+        <text class="field-mapline__text">已选地图点位</text>
+        <text class="field-mapline__btn" data-target="to" bindtap="previewPoint">查看</text>
+        <text class="field-mapline__btn field-mapline__btn--danger" data-target="to" bindtap="clearPoint">清除</text>
+      </view>
+    </view>
+
+    <view class="row row--input">
+      <text class="label">{{seatsLabel}}</text>
+      <input class="input" type="number" value="{{seatsLeft}}" bindinput="onSeatsInput" />
+    </view>
+
+    <view class="field-block" wx:if="{{role==='driver'}}">
+      <text class="field-label">车牌号<text class="field-req">*</text></text>
+      <input class="field-input" placeholder="请输入车牌号" value="{{carPlate}}" maxlength="20" bindinput="onCarPlateInput" />
+    </view>
+    <view class="field-block" wx:if="{{role==='driver'}}">
+      <text class="field-label">车型<text class="field-opt">（选填）</text></text>
+      <input class="field-input" placeholder="请输入车型" value="{{carModel}}" maxlength="30" bindinput="onCarModelInput" />
+    </view>
+    <view class="field-block" wx:if="{{role==='driver'}}">
+      <text class="field-label">车辆信息<text class="field-opt">（选填）</text></text>
+      <view class="field-hint-sub">可上传车辆照片，或填写颜色、外观等说明（也可两者都填）</view>
+      <view class="vehicle-info-actions">
+        <view class="ui-pill-primary-sm tap-opacity" bindtap="onChooseVehiclePhoto">上传车辆照片</view>
+        <view class="ui-pill-soft ui-pill-soft--danger tap-opacity" wx:if="{{vehiclePhotoLocalPath}}" bindtap="onClearVehiclePhoto">移除照片</view>
+      </view>
+      <view class="vehicle-preview-wrap" wx:if="{{vehiclePhotoLocalPath}}">
+        <image class="vehicle-preview-img" src="{{vehiclePhotoLocalPath}}" mode="aspectFill" bindtap="onPreviewVehiclePhotoLocal" />
+      </view>
+      <textarea
+        class="textarea textarea--vehicle"
+        placeholder="车辆说明（选填），如：白色 SUV"
+        value="{{vehicleInfoText}}"
+        maxlength="200"
+        show-confirm-bar="{{false}}"
+        bindinput="onVehicleInfoInput"
+      />
+    </view>
+    <view class="field-block" wx:if="{{role==='passenger'}}">
+      <text class="field-label">行李情况<text class="field-opt">（选填）</text></text>
+      <input class="field-input" placeholder="如：1个20寸箱子" value="{{luggageNote}}" maxlength="40" bindinput="onLuggageNoteInput" />
+    </view>
+    <view class="field-block" wx:if="{{role==='passenger'}}">
+      <text class="field-label">期望价格<text class="field-opt">（选填）</text></text>
+      <input class="field-input" type="digit" placeholder="如：25" value="{{expectedPrice}}" maxlength="12" bindinput="onExpectedPriceInput" />
+    </view>
+
+    <view class="textarea-wrap">
+      <textarea
+        class="textarea"
+        placeholder="备注（选填）"
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="200"
+        show-confirm-bar="{{false}}"
+      />
+    </view>
+  </view>
+
+  <button
+    class="ui-pill-cta btn-submit {{submitDisabled ? 'ui-pill-cta--disabled' : ''}}"
+    bindtap="submit"
+  >
+    发布
+  </button>
+
+</view>

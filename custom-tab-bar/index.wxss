@@ -1,0 +1,119 @@
+/**
+ * 自定义 TabBar：白底、顶圆角、上阴影、安全区
+ * 图标：未选中 SVG 线框；选中渐变 + mask 填充
+ */
+
+.tabbar-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  padding: 0 24rpx calc(12rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.tabbar-card {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 40rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.10);
+  overflow: hidden;
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+}
+
+.tabbar-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: stretch;
+  min-height: 108rpx;
+  padding: 12rpx 20rpx;
+  box-sizing: border-box;
+}
+
+.tabbar-item {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tabbar-item__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 22rpx;
+  border-radius: 999rpx;
+  min-width: 168rpx;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabbar-item__box--active {
+  background: linear-gradient(135deg, rgba(91, 141, 239, 0.16) 0%, rgba(108, 99, 255, 0.12) 100%);
+  box-shadow: 0 10rpx 26rpx rgba(91, 141, 239, 0.18);
+}
+
+.tabbar-icon-wrap {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabbar-badge {
+  position: absolute;
+  top: -6rpx;
+  right: -14rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  padding: 0 8rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  background: #f5222d;
+  border-radius: 999rpx;
+  box-sizing: border-box;
+}
+
+.tabbar-item__box--active .tabbar-icon-wrap {
+  transform: scale(1.1);
+}
+
+.tabbar-icon-img {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.tabbar-text {
+  font-size: 22rpx;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #8c8c8c;
+  transition: color 0.3s ease, font-weight 0.3s ease, text-shadow 0.3s ease;
+}
+
+.tabbar-text--active {
+  color: #5b8def;
+  font-weight: 500;
+  text-shadow: 0 0 8rpx rgba(91, 141, 239, 0.3);
+}
+
+.tabbar-safe {
+  width: 100%;
+  height: 0;
+  min-height: 0;
+}
+
+.tap-opacity:active {
+  opacity: 0.7;
+}

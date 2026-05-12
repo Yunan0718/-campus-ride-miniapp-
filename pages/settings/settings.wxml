@@ -1,0 +1,74 @@
+<view class="page">
+  <view class="section">黑名单（首页将隐藏对方发布）</view>
+  <block wx:if="{{blacklist && blacklist.length}}">
+    <view class="row" wx:for="{{blacklist || []}}" wx:key="openid">
+      <text class="mono">{{item.display}}</text>
+      <text class="remove" data-oid="{{item.openid}}" bindtap="onRemove">移除</text>
+    </view>
+  </block>
+  <view class="empty" wx:else>暂无黑名单</view>
+
+  <view class="section">账号与权限</view>
+  <view class="card">
+    <view class="meta-row">
+      <text class="meta-label">当前 openid</text>
+      <view class="meta-right">
+        <text class="meta-value meta-value--mono">{{openidDisplay}}</text>
+        <text wx:if="{{currentOpenid}}" class="pill pill--blue" bindtap="onCopyOpenid">复制</text>
+      </view>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">管理员身份</text>
+      <text class="pill {{isSuperAdmin ? 'pill--orange' : (isAdmin ? 'pill--blue' : 'pill--gray')}}">
+        {{isSuperAdmin ? "超级管理员" : (isAdmin ? "管理员" : "普通用户")}}
+      </text>
+    </view>
+    <view class="actions-row">
+      <button wx:if="{{!isLoggedIn}}" class="btn-primary" size="mini" bindtap="onGoLogin">微信登录</button>
+      <button wx:else class="btn-danger" size="mini" bindtap="onLogout">退出登录</button>
+    </view>
+  </view>
+
+  <view class="section">协议与工具</view>
+  <view class="card-link tap" bindtap="openAgreement">
+    <text>校园顺风车用户协议</text>
+    <text class="chev">›</text>
+  </view>
+  <view class="card-link tap" bindtap="openPrivacy">
+    <text>校园顺风车隐私政策</text>
+    <text class="chev">›</text>
+  </view>
+  <view class="card-link tap" bindtap="openAdmin">
+    <text>管理审核（学生认证 / 司机认证 / 举报）</text>
+    <text class="chev">›</text>
+  </view>
+  <view class="card-link tap" bindtap="onRequestDataDeletion">
+    <text>认证资料删除 / 注销申请</text>
+    <text class="chev">›</text>
+  </view>
+  <view class="section">拉黑申诉</view>
+  <view class="card">
+    <textarea class="appeal-area" placeholder="若你被误拉黑，请填写申诉说明（至少5字）" value="{{blockAppealText}}" maxlength="500" bindinput="onBlockAppealInput" />
+    <view class="actions-row">
+      <button class="btn-primary" size="mini" bindtap="onSubmitBlockAppeal">提交申诉</button>
+    </view>
+  </view>
+
+  <view wx:if="{{showDeleteConfirmOverlay}}" class="danger-overlay">
+    <view class="danger-dialog">
+      <view class="danger-title">最终确认</view>
+      <view class="danger-text">该操作不可恢复。请确认是否继续执行删除/注销。</view>
+      <view class="danger-countdown" wx:if="{{deleteConfirmCountdown > 0}}">请等待 {{deleteConfirmCountdown}}s 后确认</view>
+      <view class="danger-countdown danger-countdown--done" wx:else>已可确认操作</view>
+      <view class="danger-actions">
+        <button class="danger-btn danger-btn--cancel" bindtap="closeDeleteSecondConfirm">取消</button>
+        <button
+          class="danger-btn danger-btn--confirm {{deleteConfirmCountdown > 0 ? 'danger-btn--disabled' : ''}}"
+          bindtap="onConfirmDataDeletionFinal"
+        >
+          确定
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

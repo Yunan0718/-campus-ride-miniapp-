@@ -1,0 +1,43 @@
+<view class="page">
+  <view class="status-card">
+    <text class="status-title">司机认证状态：{{statusText}}</text>
+    <text class="status-sub">{{statusSub}}</text>
+  </view>
+
+  <view class="card" wx:if="{{canSubmit}}">
+    <view class="field-block">
+      <text class="field-label">真实姓名</text>
+      <input class="field-input" value="{{realName}}" maxlength="32" placeholder="与驾驶证一致" bindinput="onRealName" />
+    </view>
+    <view class="field-block">
+      <text class="field-label">驾驶证号</text>
+      <input class="field-input" value="{{driverLicenseNo}}" maxlength="32" placeholder="请输入驾驶证号" bindinput="onDriverLicenseNo" />
+    </view>
+    <view class="field-block">
+      <text class="field-label">身份证照片（必传）</text>
+      <text class="field-hint">请上传身份证人像面，信息清晰可辨识</text>
+      <view class="img-row">
+        <image wx:if="{{idCardImagePath}}" class="preview" src="{{idCardImagePath}}" mode="aspectFill" />
+        <button class="pick-btn" size="mini" bindtap="chooseIdCardImage">{{idCardImagePath ? '重新选择' : '选择图片'}}</button>
+      </view>
+    </view>
+    <view class="field-block">
+      <text class="field-label">驾驶证照片（必传）</text>
+      <text class="field-hint">请上传驾驶证主页，信息清晰可辨识</text>
+      <view class="img-row">
+        <image wx:if="{{driverLicenseImagePath}}" class="preview" src="{{driverLicenseImagePath}}" mode="aspectFill" />
+        <button class="pick-btn" size="mini" bindtap="chooseDriverLicenseImage">{{driverLicenseImagePath ? '重新选择' : '选择图片'}}</button>
+      </view>
+    </view>
+    <view class="field-block">
+      <text class="field-label">行驶证照片（必传）</text>
+      <text class="field-hint">请上传行驶证主页，信息清晰可辨识</text>
+      <view class="img-row">
+        <image wx:if="{{vehicleLicenseImagePath}}" class="preview" src="{{vehicleLicenseImagePath}}" mode="aspectFill" />
+        <button class="pick-btn" size="mini" bindtap="chooseVehicleLicenseImage">{{vehicleLicenseImagePath ? '重新选择' : '选择图片'}}</button>
+      </view>
+    </view>
+    <button class="submit ui-pill-cta" bindtap="submit">提交审核</button>
+  </view>
+
+</view>

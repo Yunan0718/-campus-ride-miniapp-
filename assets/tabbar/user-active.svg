@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="tabGradUser" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B8DEF"/>
+      <stop offset="100%" stop-color="#6C63FF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="16" r="8" fill="url(#tabGradUser)"/>
+  <path d="M10 40C10 32 16 26 24 26C32 26 38 32 38 40V42H10V40Z" fill="url(#tabGradUser)"/>
+</svg>

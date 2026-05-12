@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="status-card">
+    <text class="status-title">学生认证状态：{{statusText}}</text>
+    <text class="status-sub">{{statusSub}}</text>
+  </view>
+
+  <view class="card" wx:if="{{canSubmit}}">
+    <view class="field-block">
+      <text class="field-label">真实姓名</text>
+      <input class="field-input" value="{{realName}}" maxlength="32" placeholder="与校园卡一致" bindinput="onRealName" />
+    </view>
+    <view class="field-block">
+      <text class="field-label">学号</text>
+      <input class="field-input" value="{{studentId}}" maxlength="32" placeholder="学号" bindinput="onStudentId" />
+    </view>
+    <view class="field-block">
+      <text class="field-label">证明材料（必传）</text>
+      <text class="field-hint">校园卡、学生证、在读证明等能证明身份的清晰截图即可</text>
+      <view class="img-row">
+        <image wx:if="{{imagePath}}" class="preview" src="{{imagePath}}" mode="aspectFill" />
+        <button class="pick-btn" size="mini" bindtap="chooseImage">{{imagePath ? '重新选择' : '选择图片'}}</button>
+      </view>
+    </view>
+    <button class="submit ui-pill-cta" bindtap="submit">提交审核</button>
+  </view>
+
+</view>

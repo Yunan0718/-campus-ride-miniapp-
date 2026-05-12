@@ -1,0 +1,62 @@
+.page {
+  padding: 32rpx;
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 40rpx;
+  border: 1rpx solid #f0f0f0;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  color: #1f1f1f;
+}
+
+.meta {
+  font-size: 24rpx;
+  color: #8c8c8c;
+  line-height: 1.55;
+  margin-bottom: 28rpx;
+}
+
+.section {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1f1f1f;
+  margin: 28rpx 0 12rpx;
+}
+
+.section:first-of-type {
+  margin-top: 0;
+}
+
+.p {
+  font-size: 28rpx;
+  color: #595959;
+  line-height: 1.65;
+  margin-bottom: 8rpx;
+}
+
+.btn {
+  border-radius: 999rpx;
+  margin-bottom: 20rpx;
+}
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-primary, #1f1f1f);
+  border: 1rpx solid rgba(91, 141, 239, 0.2);
+}
+
+.btn--ghost::after {
+  border: none;
+}

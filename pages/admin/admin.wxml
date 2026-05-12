@@ -1,0 +1,348 @@
+<view class="page">
+  <view class="oid-banner">当前账号：{{currentOpenid}}</view>
+
+  <view class="section">管理员</view>
+  <view class="card">
+    <view class="line sub">超级管理员：{{isSuperAdmin ? "是" : "否"}}</view>
+    <block wx:if="{{isSuperAdmin}}">
+      <view class="admin-add-row">
+        <input
+          class="admin-input"
+          placeholder="输入要添加的管理员 openid"
+          value="{{newAdminOpenid}}"
+          bindinput="onInputAdminOpenid"
+        />
+        <button class="btn ok mini-btn" size="mini" bindtap="onAddAdmin">添加</button>
+      </view>
+    </block>
+    <view class="admin-list">
+      <view class="admin-item" wx:for="{{admins || []}}" wx:key="openid">
+        <view class="line sub admin-oid">
+          {{item.openid}}{{item.isSuper ? "（超级）" : ""}}
+        </view>
+        <button
+          wx:if="{{item.canRemove}}"
+          class="btn reject mini-btn"
+          size="mini"
+          data-oid="{{item.openid}}"
+          bindtap="onRemoveAdmin"
+        >
+          移除
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!isAdmin}}" class="no-auth">
+    你不是管理员，无法查看审核数据。
+  </view>
+
+  <block wx:if="{{isAdmin}}">
+    <view class="section">数据概览</view>
+    <view class="card" wx:if="{{dashboardStats}}">
+      <view class="line sub">用户总数：{{dashboardStats.users}}</view>
+      <view class="line sub">行程总数：{{dashboardStats.rides}}</view>
+      <view class="line sub">待处理举报：{{dashboardStats.reportsPending}}</view>
+      <view class="line sub">已处理举报：{{dashboardStats.reportsReviewed}}</view>
+    </view>
+
+    <view class="section">待审学生认证</view>
+    <block wx:if="{{studentCerts && studentCerts.length}}">
+      <view class="card" wx:for="{{studentCerts || []}}" wx:key="id">
+        <view class="card-title">学生认证 · 待审</view>
+        <view class="detail-block">
+          <view class="kv">
+            <text class="kv__k">真实姓名</text>
+            <text class="kv__v">{{item.real_name}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">学号</text>
+            <text class="kv__v">{{item.student_id}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">申请人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.openid_full}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">提交时间</text>
+            <text class="kv__v">{{item.submitTimeText}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">风控标记</text>
+            <text class="kv__v">{{item.sec_risk_flag ? "有风险（人工复核）" : "未命中风险"}}</text>
+          </view>
+          <view class="kv kv--stack" wx:if="{{item.sec_risk_reason}}">
+            <text class="kv__k">风控详情</text>
+            <text class="kv__v kv__v--multiline">{{item.sec_risk_reason}}</text>
+          </view>
+          <view class="kv" wx:if="{{item.proof_file_id}}">
+            <text class="kv__k">证明材料</text>
+            <text wx:if="{{item.proof_src}}" class="kv__v kv__v--muted">已上传，见下方预览</text>
+            <text wx:else class="kv__v kv__v--mono kv__v--small">{{item.proof_file_id}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.proof_src}}" class="proof-wrap">
+          <text class="proof-hint">点击图片可全屏预览</text>
+          <image
+            class="cert-proof"
+            src="{{item.proof_src}}"
+            mode="widthFix"
+            data-src="{{item.proof_src}}"
+            bindtap="onPreviewCertProof"
+          />
+        </view>
+        <view wx:elif="{{item.proof_file_id}}" class="proof-miss">
+          暂无法显示预览。请重新部署云函数 certListPending 后重试；或复制云文件 ID 在云开发控制台查看。
+        </view>
+        <view class="action-bar action-bar--cert">
+          <button class="action-pill action-pill--ghost" data-text="{{item.openid_full}}" bindtap="onCopyText">复制 openid</button>
+          <view class="action-bar__spacer" />
+          <button class="action-pill action-pill--danger" data-id="{{item.id}}" bindtap="onRejectStudentCert">拒绝</button>
+          <button class="action-pill action-pill--primary" data-id="{{item.id}}" bindtap="onApproveStudentCert">通过</button>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无</view>
+
+    <view class="section">待审司机认证</view>
+    <block wx:if="{{driverCerts && driverCerts.length}}">
+      <view class="card" wx:for="{{driverCerts || []}}" wx:key="id">
+        <view class="card-title">司机认证 · 待审</view>
+        <view class="detail-block">
+          <view class="kv">
+            <text class="kv__k">真实姓名</text>
+            <text class="kv__v">{{item.real_name}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">驾驶证号</text>
+            <text class="kv__v">{{item.driver_license_no}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">身份证材料</text>
+            <text wx:if="{{item.id_card_src}}" class="kv__v kv__v--muted">已上传，见下方预览</text>
+            <text wx:else class="kv__v kv__v--mono kv__v--small">{{item.id_card_file_id || '（无）'}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">申请人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.openid_full}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">提交时间</text>
+            <text class="kv__v">{{item.submitTimeText}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">风控标记</text>
+            <text class="kv__v">{{item.sec_risk_flag ? "有风险（人工复核）" : "未命中风险"}}</text>
+          </view>
+          <view class="kv kv--stack" wx:if="{{item.sec_risk_reason}}">
+            <text class="kv__k">风控详情</text>
+            <text class="kv__v kv__v--multiline">{{item.sec_risk_reason}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.id_card_src}}" class="proof-wrap">
+          <text class="proof-hint">身份证（点击图片可全屏预览）</text>
+          <image class="cert-proof" src="{{item.id_card_src}}" mode="widthFix" data-src="{{item.id_card_src}}" bindtap="onPreviewCertProof" />
+        </view>
+        <view wx:if="{{item.driver_license_src}}" class="proof-wrap">
+          <text class="proof-hint">驾驶证（点击图片可全屏预览）</text>
+          <image class="cert-proof" src="{{item.driver_license_src}}" mode="widthFix" data-src="{{item.driver_license_src}}" bindtap="onPreviewCertProof" />
+        </view>
+        <view wx:if="{{item.vehicle_license_src}}" class="proof-wrap">
+          <text class="proof-hint">行驶证（点击图片可全屏预览）</text>
+          <image class="cert-proof" src="{{item.vehicle_license_src}}" mode="widthFix" data-src="{{item.vehicle_license_src}}" bindtap="onPreviewCertProof" />
+        </view>
+        <view class="action-bar action-bar--cert">
+          <button class="action-pill action-pill--ghost" data-text="{{item.openid_full}}" bindtap="onCopyText">复制 openid</button>
+          <view class="action-bar__spacer" />
+          <button class="action-pill action-pill--danger" data-id="{{item.id}}" bindtap="onRejectDriverCert">拒绝</button>
+          <button class="action-pill action-pill--primary" data-id="{{item.id}}" bindtap="onApproveDriverCert">通过</button>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无</view>
+
+    <view class="section">待处理举报</view>
+    <block wx:if="{{reports && reports.length}}">
+      <view class="card" wx:for="{{reports || []}}" wx:key="id">
+        <view class="card-title">举报 · 待处理</view>
+        <view class="detail-block">
+          <view class="kv">
+            <text class="kv__k">举报类型</text>
+            <text class="kv__v">{{item.type}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">行程 ID</text>
+            <text class="kv__v kv__v--mono">{{item.ride_id}}</text>
+          </view>
+          <view class="kv" wx:if="{{item.ride_no}}">
+            <text class="kv__k">行程编号</text>
+            <text class="kv__v">{{item.ride_no}}</text>
+          </view>
+          <view class="kv" wx:if="{{item.ride_from || item.ride_to}}">
+            <text class="kv__k">路线</text>
+            <text class="kv__v">{{item.ride_from}} → {{item.ride_to}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">被举报人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.target_openid}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">举报人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.reporter_openid}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">提交时间</text>
+            <text class="kv__v">{{item.submitTimeText}}</text>
+          </view>
+          <view class="kv kv--stack">
+            <text class="kv__k">补充说明</text>
+            <text class="kv__v kv__v--multiline">{{item.detail}}</text>
+          </view>
+        </view>
+        <view class="action-bar action-bar--report-copy">
+          <button class="action-chip" data-text="{{item.ride_id}}" bindtap="onCopyText">行程 ID</button>
+          <button class="action-chip" data-text="{{item.reporter_openid}}" bindtap="onCopyText">举报人</button>
+          <button class="action-chip" data-text="{{item.target_openid}}" bindtap="onCopyText">被举报人</button>
+        </view>
+        <button class="action-pill action-pill--primary action-pill--block" data-id="{{item.id}}" data-rideid="{{item.ride_id}}" bindtap="onMarkReport">处理举报</button>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无</view>
+
+    <view class="section">拉黑申诉待处理</view>
+    <block wx:if="{{blockAppeals && blockAppeals.length}}">
+      <view class="card" wx:for="{{blockAppeals || []}}" wx:key="id">
+        <view class="card-title">拉黑申诉</view>
+        <view class="detail-block">
+          <view class="kv">
+            <text class="kv__k">申诉人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.openid}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">提交时间</text>
+            <text class="kv__v">{{item.createdAtText}}</text>
+          </view>
+          <view class="kv kv--stack">
+            <text class="kv__k">申诉内容</text>
+            <text class="kv__v kv__v--multiline">{{item.detail}}</text>
+          </view>
+        </view>
+        <view class="action-bar action-bar--cert">
+          <button class="action-pill action-pill--ghost" data-text="{{item.openid}}" bindtap="onCopyText">复制 openid</button>
+          <view class="action-bar__spacer" />
+          <button class="action-pill action-pill--danger" data-id="{{item.id}}" data-result="rejected" bindtap="onReviewBlockAppeal">驳回</button>
+          <button class="action-pill action-pill--primary" data-id="{{item.id}}" data-result="approved" bindtap="onReviewBlockAppeal">通过</button>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无</view>
+
+    <view class="section">已处理拉黑申诉（最近）</view>
+    <block wx:if="{{blockAppealsReviewed && blockAppealsReviewed.length}}">
+      <view class="card" wx:for="{{blockAppealsReviewed || []}}" wx:key="id">
+        <view class="card-title">拉黑申诉 · 已处理</view>
+        <view class="detail-block">
+          <view class="kv">
+            <text class="kv__k">申诉人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.openid}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">处理结果</text>
+            <text class="kv__v">{{item.status==='approved' ? '通过' : '驳回'}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">处理人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.reviewedBy}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">处理时间</text>
+            <text class="kv__v">{{item.reviewedAtText}}</text>
+          </view>
+          <view class="kv kv--stack">
+            <text class="kv__k">处理说明</text>
+            <text class="kv__v kv__v--multiline">{{item.reviewNote || '（无）'}}</text>
+          </view>
+          <view class="kv kv--stack">
+            <text class="kv__k">申诉内容</text>
+            <text class="kv__v kv__v--multiline">{{item.detail}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无</view>
+
+    <view class="section">已处理举报（最近）</view>
+    <view class="review-filter-row">
+      <view
+        class="review-filter-item {{reviewedReportFilter==='all'?'review-filter-item--active':''}}"
+        data-filter="all"
+        bindtap="onReviewedFilterChange"
+      >全部</view>
+      <view
+        class="review-filter-item {{reviewedReportFilter==='valid'?'review-filter-item--active':''}}"
+        data-filter="valid"
+        bindtap="onReviewedFilterChange"
+      >确认违规</view>
+      <view
+        class="review-filter-item {{reviewedReportFilter==='offline'?'review-filter-item--active':''}}"
+        data-filter="offline"
+        bindtap="onReviewedFilterChange"
+      >已下架</view>
+      <view
+        class="review-filter-item {{reviewedReportFilter==='target_action'?'review-filter-item--active':''}}"
+        data-filter="target_action"
+        bindtap="onReviewedFilterChange"
+      >已处置账号</view>
+    </view>
+    <block wx:if="{{reviewedReportsView && reviewedReportsView.length}}">
+      <view class="card" wx:for="{{reviewedReportsView || []}}" wx:key="id">
+        <view class="card-title">举报 · 已处理</view>
+        <view class="detail-block">
+          <view class="kv">
+            <text class="kv__k">举报类型</text>
+            <text class="kv__v">{{item.type}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">行程 ID</text>
+            <text class="kv__v kv__v--mono">{{item.ride_id}}</text>
+          </view>
+          <view class="kv" wx:if="{{item.ride_no}}">
+            <text class="kv__k">行程编号</text>
+            <text class="kv__v">{{item.ride_no}}</text>
+          </view>
+          <view class="kv" wx:if="{{item.ride_from || item.ride_to}}">
+            <text class="kv__k">路线</text>
+            <text class="kv__v">{{item.ride_from}} → {{item.ride_to}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">处理结论</text>
+            <text class="kv__v">{{item.review_result === 'valid' ? '确认违规' : '举报不成立'}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">处置动作</text>
+            <text class="kv__v">{{item.ride_action === 'offline' ? '下架行程' : '仅记录处理'}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">被举报人处置</text>
+            <text class="kv__v">
+              {{item.target_action === 'warn' ? '警告' : (item.target_action === 'ban_publish_7d' ? '限制发布 7 天' : (item.target_action === 'ban_publish_30d' ? '限制发布 30 天' : '仅记录处理'))}}
+            </text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">处理时间</text>
+            <text class="kv__v">{{item.reviewedAtText}}</text>
+          </view>
+          <view class="kv">
+            <text class="kv__k">处理人 openid</text>
+            <text class="kv__v kv__v--mono">{{item.reviewer_openid}}</text>
+          </view>
+          <view class="kv kv--stack">
+            <text class="kv__k">处理说明</text>
+            <text class="kv__v kv__v--multiline">{{item.review_note || '（无）'}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无匹配数据</view>
+  </block>
+</view>

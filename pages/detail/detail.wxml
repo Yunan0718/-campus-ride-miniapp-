@@ -1,0 +1,122 @@
+<view class="page" wx:if="{{ride}}">
+  <view class="card {{cardDimmed?'card--dimmed':''}}">
+    <view class="card-head">
+      <view class="trip-badge">{{tripLabel}}</view>
+      <button class="card-share-btn" open-type="share" aria-label="分享">
+        <text class="card-share-btn__icon">↗</text>
+      </button>
+    </view>
+    <view class="tag">[{{ride.roleText}}]</view>
+    <view class="line" wx:if="{{ride.ride_no}}">编号：{{ride.ride_no}}</view>
+    <view class="route">{{ride.from}} → {{ride.to}}</view>
+    <view class="line" wx:if="{{ride.pickup_point}}">上车点：{{ride.pickup_point}}</view>
+    <view class="line">时间：{{ride.depart_at}}</view>
+    <view class="line" wx:if="{{ride.priceNoteLine}}">高速费（如有）：{{ride.priceNoteLine}}</view>
+    <view class="line" wx:if="{{ride.roleExtraLine}}">{{ride.roleExtraLine}}</view>
+    <view class="vehicle-photo-block" wx:if="{{vehiclePhotoDisplayUrl}}">
+      <image
+        class="vehicle-photo-block__img"
+        src="{{vehiclePhotoDisplayUrl}}"
+        mode="aspectFill"
+        bindtap="previewVehiclePhoto"
+      />
+    </view>
+    <view class="line" wx:if="{{vehicleInfoLine}}">{{vehicleInfoLine}}</view>
+    <view class="line">{{ride.seatsMeta}}：{{ride.seats_left}}</view>
+    <view class="line line--sub" wx:if="{{seatHint}}">{{seatHint}}</view>
+    <view class="line">备注：{{ride.note || '无'}}</view>
+    <view class="line" wx:if="{{publisherRatingText}}">{{publisherRatingText}}</view>
+    <view class="line line--warn" wx:if="{{cancelReason}}">取消原因：{{cancelReason}}</view>
+    <view class="line contact-line">
+      <text>联系：</text>
+      <text class="contact-line__value">请通过站内聊天沟通</text>
+    </view>
+  </view>
+
+  <view class="tool-row" wx:if="{{!isOwner}}">
+    <button wx:if="{{hasFromLoc}}" class="tool-btn ghost tool-btn--map" bindtap="openFromMap">
+      <image class="tool-btn__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+      出发
+    </button>
+    <button wx:if="{{hasPickupLoc}}" class="tool-btn ghost tool-btn--map" bindtap="openPickupMap">
+      <image class="tool-btn__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+      上车
+    </button>
+    <button wx:if="{{hasToLoc}}" class="tool-btn ghost tool-btn--map" bindtap="openToMap">
+      <image class="tool-btn__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+      目的地
+    </button>
+  </view>
+
+  <view class="tool-row" wx:if="{{isOwner}}">
+    <button wx:if="{{hasFromLoc}}" class="tool-btn ghost tool-btn--map" bindtap="openFromMap">
+      <image class="tool-btn__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+      出发
+    </button>
+    <button wx:if="{{hasPickupLoc}}" class="tool-btn ghost tool-btn--map" bindtap="openPickupMap">
+      <image class="tool-btn__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+      上车
+    </button>
+    <button wx:if="{{hasToLoc}}" class="tool-btn ghost tool-btn--map" bindtap="openToMap">
+      <image class="tool-btn__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+      目的地
+    </button>
+  </view>
+
+  <view class="link-actions">
+    <text wx:if="{{actionStatusText}}" class="apply-status">{{actionStatusText}}</text>
+    <text class="link link--muted" bindtap="onManualRefresh">刷新</text>
+    <text wx:if="{{!isOwner && showFavoriteAction}}" class="link" bindtap="toggleFavorite">{{isFavorite ? '已收藏' : '收藏'}}</text>
+    <text wx:if="{{!isOwner && showApplyAction}}" class="link" bindtap="openApply">{{applyBtnText}}</text>
+    <text wx:if="{{!isOwner && showContactAction}}" class="link" bindtap="onContact">联系 TA</text>
+    <text wx:if="{{!isOwner && showMyJoinAction}}" class="link" bindtap="goMyJoins">查看我的申请</text>
+    <text wx:if="{{isOwner && showManageAction}}" class="link" bindtap="goManage">处理申请</text>
+    <text wx:if="{{!isOwner && showReportAction}}" class="link" bindtap="openReportPanel">举报</text>
+    <text wx:if="{{!isOwner && showBlockAction}}" class="link link--danger" bindtap="onBlockPublisher">拉黑发布者</text>
+  </view>
+</view>
+
+<view class="sheet-mask" wx:if="{{applyOpen}}" catchtouchmove="noop">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-title">申请拼车</view>
+    <view class="sheet-field">
+      <text class="sheet-label">人数</text>
+      <input class="sheet-input" type="number" value="{{applySeats}}" bindinput="onApplySeatsInput" />
+    </view>
+    <view class="sheet-field">
+      <textarea
+        class="sheet-textarea"
+        placeholder="给发布者留言（选填）"
+        value="{{applyNote}}"
+        maxlength="200"
+        bindinput="onApplyNote"
+      />
+    </view>
+    <view class="sheet-btns">
+      <button class="sheet-btn ghost" disabled="{{applySubmitting}}" bindtap="closeApply">取消</button>
+      <button class="sheet-btn primary" disabled="{{applySubmitting}}" loading="{{applySubmitting}}" bindtap="submitApply">
+        {{applySubmitting ? '提交中…' : '提交'}}
+      </button>
+    </view>
+  </view>
+</view>
+
+<view class="sheet-mask" wx:if="{{reportOpen}}" catchtouchmove="noop">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-title">举报</view>
+    <picker mode="selector" range="{{reportTypeOptions}}" bindchange="onReportTypeChange">
+      <view class="picker-line">类型：{{reportType}} ›</view>
+    </picker>
+    <textarea
+      class="sheet-textarea"
+      placeholder="补充说明（必填，至少 5 个字）"
+      value="{{reportDetail}}"
+      maxlength="500"
+      bindinput="onReportDetailInput"
+    />
+    <view class="sheet-btns">
+      <button class="sheet-btn ghost" bindtap="closeReport">取消</button>
+      <button class="sheet-btn primary" bindtap="submitReport">提交</button>
+    </view>
+  </view>
+</view>

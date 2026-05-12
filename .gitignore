@@ -1,0 +1,21 @@
+# 微信开发者工具 · 个人本地配置
+project.private.config.json
+
+# 云函数依赖（每个云函数目录需自行 npm install）
+cloudfunctions/*/node_modules/
+cloudfunctions/*/package-lock.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/

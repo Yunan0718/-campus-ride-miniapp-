@@ -1,0 +1,126 @@
+<view class="page">
+  <view class="hero card">
+    <view class="hero__avatar-wrap">
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+        <text wx:else class="avatar-placeholder">头像</text>
+      </button>
+    </view>
+    <view class="hero__meta">
+      <input
+        type="nickname"
+        class="nickname-input"
+        placeholder="与微信昵称同步，可点此修改"
+        value="{{nickname}}"
+        maxlength="32"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+      />
+      <text class="nickname-hint">用于行程与聊天中的称呼，可随时修改</text>
+      <text class="hero__credit" wx:if="{{creditStats.count}}">
+        收到评价 {{creditStats.count}} 条 · 均分 {{creditStats.avg}} · 好评率 {{creditStats.goodRate}}%
+      </text>
+      <text class="hero__credit hero__credit--muted" wx:else>暂无评价数据</text>
+    </view>
+  </view>
+
+  <view class="card entry" bindtap="goStudentVerify">
+    <view class="entry__col">
+      <text class="entry__text">学生认证</text>
+      <text class="entry__sub">{{studentCertHint}}</text>
+    </view>
+    <text class="entry__arrow">›</text>
+  </view>
+
+  <view class="card entry" bindtap="goDriverVerify">
+    <view class="entry__col">
+      <text class="entry__text">司机认证</text>
+      <text class="entry__sub">{{driverCertHint}}</text>
+    </view>
+    <text class="entry__arrow">›</text>
+  </view>
+
+  <view class="card entry" bindtap="goMyJoins">
+    <text class="entry__text">我参与的</text>
+    <text class="entry__arrow">›</text>
+  </view>
+
+  <view class="card entry" bindtap="goFavorites">
+    <text class="entry__text">收藏行程</text>
+    <text class="entry__arrow">›</text>
+  </view>
+
+  <view class="card entry" bindtap="goSettings">
+    <text class="entry__text">设置</text>
+    <text class="entry__arrow">›</text>
+  </view>
+
+  <view class="section-head">
+    <text class="section-head__title">我发布的</text>
+    <text class="section-head__action" bindtap="goPublish">发布</text>
+  </view>
+
+  <block wx:if="{{ridesLoading}}">
+    <view class="mine-loading-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="mine-loading-line mine-loading-line--title"></view>
+      <view class="mine-loading-line"></view>
+      <view class="mine-loading-line mine-loading-line--short"></view>
+    </view>
+  </block>
+  <block wx:elif="{{rides && rides.length}}">
+    <view class="mine-card {{item.tripStatus==='full'?'mine-card--dim':''}}" wx:for="{{rides || []}}" wx:key="id">
+      <view class="mine-card__row">
+        <text class="mine-card__route">{{item.routeLine}}</text>
+        <text class="mine-card__badge {{item.status==='active'?'mine-card__badge--on':'mine-card__badge--off'}}">{{item.statusText}}</text>
+      </view>
+      <text class="mine-card__time" wx:if="{{item.rideNo}}">编号：{{item.rideNo}}</text>
+      <text class="mine-card__time">{{item.departAt}}</text>
+      <view class="mine-card__reason" wx:if="{{item.cancelReason}}">取消原因：{{item.cancelReason}}</view>
+
+      <view class="mine-card__toolbar" wx:if="{{item.showPrimaryToolbar || item.showDeleteOnly}}">
+        <view class="mine-card__primary" wx:if="{{item.showPrimaryToolbar}}">
+          <view class="mine-card__btns">
+            <button wx:if="{{item.canEdit}}" class="mine-btn mine-btn--ghost" size="mini" data-id="{{item.id}}" bindtap="onEditRide">编辑</button>
+            <button wx:if="{{item.canManageApps}}" class="mine-btn mine-btn--ghost" size="mini" data-id="{{item.id}}" bindtap="onManageApps">
+              详细<text wx:if="{{item.pendingCount>0}}" class="mine-btn__count">({{item.pendingCount}})</text>
+            </button>
+            <button wx:if="{{item.canFull}}" class="mine-btn mine-btn--ghost" size="mini" data-id="{{item.id}}" bindtap="onMarkFull">已满员</button>
+            <button wx:if="{{item.canReopen}}" class="mine-btn mine-btn--ghost" size="mini" data-id="{{item.id}}" bindtap="onReopen">恢复招募</button>
+            <button wx:if="{{item.canComplete}}" class="mine-btn mine-btn--ghost" size="mini" data-id="{{item.id}}" bindtap="onComplete">完成</button>
+          </view>
+          <text class="mine-card__more" data-id="{{item.id}}" bindtap="onOpenActionSheet">更多</text>
+        </view>
+        <button
+          wx:if="{{item.showDeleteOnly}}"
+          class="mine-btn mine-btn--danger-outline"
+          size="mini"
+          data-id="{{item.id}}"
+          bindtap="onDelete"
+        >删除记录</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="mine-empty" wx:else>
+    <text class="mine-empty__text">{{ridesLoaded ? "暂无发布记录" : ""}}</text>
+    <button wx:if="{{ridesLoaded}}" class="mine-empty__btn" bindtap="goPublish">去发布</button>
+  </view>
+
+  <view class="cancel-mask" wx:if="{{cancelPanel.show}}" catchtouchmove="noop">
+    <view class="cancel-sheet" catchtap="noop">
+      <text class="cancel-sheet__title">取消行程</text>
+      <textarea
+        class="cancel-sheet__input"
+        placeholder="请填写取消原因（可不填）"
+        value="{{cancelPanel.reason}}"
+        maxlength="200"
+        bindinput="onCancelReasonInput"
+        show-confirm-bar="{{false}}"
+      />
+      <view class="cancel-sheet__row">
+        <button class="cancel-sheet__btn cancel-sheet__btn--ghost" bindtap="closeCancelPanel">返回</button>
+        <button class="cancel-sheet__btn cancel-sheet__btn--danger" bindtap="confirmCancelRide">确认取消</button>
+      </view>
+    </view>
+  </view>
+</view>

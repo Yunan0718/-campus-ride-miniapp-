@@ -1,0 +1,9 @@
+{
+  "desc": "校园顺风车小程序 sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

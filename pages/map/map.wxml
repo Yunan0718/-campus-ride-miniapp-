@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="toolbar">
+    <view class="ui-pill-tabs map-seg">
+      <view class="ui-pill-tabs__item tap-opacity {{direction==='leave'?'ui-pill-tabs__item--active':''}}" data-dir="leave" bindtap="onDirectionTap">离校</view>
+      <view class="ui-pill-tabs__item tap-opacity {{direction==='return'?'ui-pill-tabs__item--active':''}}" data-dir="return" bindtap="onDirectionTap">返校</view>
+    </view>
+    <button class="btn-locate btn-locate--icon ui-pill-map" size="mini" bindtap="onLocateMe" aria-label="定位我">
+      <image class="btn-locate__icon" src="/assets/icons/icon-map-line.svg" mode="aspectFit" />
+    </button>
+  </view>
+
+  <map
+    id="rideMap"
+    class="map"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    show-location
+    bindmarkertap="onMarkerTap"
+  />
+
+  <view class="hint" wx:if="{{!markers || !markers.length}}">当前方向暂无带坐标的行程，发布时可用地图选点。</view>
+</view>

@@ -1,0 +1,40 @@
+<!--
+  悬浮白底 Tab：顶圆角 + 上阴影 + 安全区
+  选中态：浅色底 + image 加载带渐变的 SVG（勿在 WXSS 用 mask+本地路径）
+-->
+<view class="tabbar-root">
+  <view class="tabbar-card">
+    <view class="tabbar-row">
+      <view
+        class="tabbar-item tap-opacity"
+        wx:for="{{list || []}}"
+        wx:key="pagePath"
+        data-index="{{index}}"
+        bindtap="switchTab"
+      >
+        <view class="tabbar-item__box {{selected===index?'tabbar-item__box--active':''}}">
+          <view class="tabbar-icon-wrap">
+            <!-- 选中态必须用 image 引用带渐变的 SVG；WXSS 中 mask/url(本地路径) 会报渲染层错误 -->
+            <block wx:if="{{index===0}}">
+              <image wx:if="{{selected===0}}" class="tabbar-icon-img" src="/assets/tabbar/home-active.svg" mode="aspectFit"></image>
+              <image wx:else class="tabbar-icon-img" src="/assets/tabbar/home-line.svg" mode="aspectFit"></image>
+            </block>
+            <block wx:elif="{{index===1}}">
+              <image wx:if="{{selected===1}}" class="tabbar-icon-img" src="/assets/tabbar/message-active.svg" mode="aspectFit"></image>
+              <image wx:else class="tabbar-icon-img" src="/assets/tabbar/message-line.svg" mode="aspectFit"></image>
+              <view wx:if="{{index===1 && messageBadge>0}}" class="tabbar-badge">
+                {{messageBadge>99?'99+':messageBadge}}
+              </view>
+            </block>
+            <block wx:else>
+              <image wx:if="{{selected===2}}" class="tabbar-icon-img" src="/assets/tabbar/user-active.svg" mode="aspectFit"></image>
+              <image wx:else class="tabbar-icon-img" src="/assets/tabbar/user-line.svg" mode="aspectFit"></image>
+            </block>
+          </view>
+          <text class="tabbar-text {{selected===index?'tabbar-text--active':''}}">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="tabbar-safe"></view>
+  </view>
+</view>

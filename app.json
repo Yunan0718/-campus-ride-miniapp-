@@ -1,0 +1,107 @@
+{
+  "lazyCodeLoading": "requiredComponents",
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/profile/profile",
+    "pages/settings/settings",
+    "pages/messages/messages"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/agreement",
+      "pages": ["agreement"]
+    },
+    {
+      "root": "pages/privacy",
+      "pages": ["privacy"]
+    },
+    {
+      "root": "pages/publish",
+      "pages": ["publish"]
+    },
+    {
+      "root": "pages/detail",
+      "pages": ["detail"]
+    },
+    {
+      "root": "pages/map",
+      "pages": ["map"]
+    },
+    {
+      "root": "pages/edit-ride",
+      "pages": ["edit-ride"]
+    },
+    {
+      "root": "pages/ride-manage",
+      "pages": ["ride-manage"]
+    },
+    {
+      "root": "pages/my-joins",
+      "pages": ["my-joins"]
+    },
+    {
+      "root": "pages/favorites",
+      "pages": ["favorites"]
+    },
+    {
+      "root": "pages/ride-chat",
+      "pages": ["ride-chat"]
+    },
+    {
+      "root": "pages/rate",
+      "pages": ["rate"]
+    },
+    {
+      "root": "pages/admin",
+      "pages": ["admin"]
+    },
+    {
+      "root": "pages/verify",
+      "pages": ["verify"]
+    },
+    {
+      "root": "pages/driver-verify",
+      "pages": ["driver-verify"]
+    }
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校园顺风车",
+    "backgroundColor": "#f5f6fa",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8C8C8C",
+    "selectedColor": "#5B8DEF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userFuzzyLocation": {
+      "desc": "用于按距离排序与定位附近行程"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getFuzzyLocation",
+    "chooseLocation"
+  ]
+}
